@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#000000" />
+<title>Paléo Festival Nyon 2026 — 22.–25. Juli</title>
+<meta name="description" content="Paléo Festival Nyon 2026. 22. bis 25. Juli 2026. Will Smith, Hamza, Ninho & Niska, Queens of the Stone Age und viele mehr." />
+
+<!-- Open Graph / Social Sharing -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Paléo Festival Nyon 2026" />
+<meta property="og:description" content="22.–25. Juli 2026 · Will Smith · Hamza · Ninho & Niska · Queens of the Stone Age" />
+<meta property="og:locale" content="de_CH" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Paléo Festival Nyon 2026" />
+<meta name="twitter:description" content="22.–25. Juli 2026 · Line-up & Tickets" />
+
+<!-- Favicon: gedrehtes Paléo-P als SVG -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+<!-- Fonts: Archivo Black für display (Area-nah), Archivo für body, JetBrains Mono für Receipt -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ─────────────────────────────────────────────
+   BASE / TOKENS
+   ───────────────────────────────────────────── */
+:root {
+  --red: #be3639;
+  --red-glow: rgba(190, 54, 57, 0.4);
+  --black: #000000;
+  --white: #ffffff;
+  --paper: #f3ebda;
+  --paper-shadow: rgba(0, 0, 0, 0.55);
+  --muted: rgba(255, 255, 255, 0.55);
+  --highlight: #fff475;
+  --ease: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Archivo', 'Helvetica Neue', sans-serif;
+  font-weight: 500;
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: default;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--red); color: var(--white); }
+
+img { max-width: 100%; display: block; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--red); }
+
+/* ─────────────────────────────────────────────
+   BACKGROUND – blurred hands / crowd texture
+   (SVG-basiert, wie im Plakat)
+   ───────────────────────────────────────────── */
+.bg-crowd {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(255, 255, 255, 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 20%, rgba(190, 54, 57, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+  filter: blur(40px);
+}
+
+/* Grain overlay */
+.bg-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* Hands pattern — abstrahiertes SVG Pattern mit ausgestreckten Händen im Hintergrund */
+.bg-hands {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.25;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='xMidYMid slice'><defs><filter id='b'><feGaussianBlur stdDeviation='3'/></filter></defs><g filter='url(%23b)' fill='white' opacity='0.35'><path d='M80 600 Q85 500 90 450 Q92 410 88 380 L95 378 Q98 420 102 455 Q106 500 108 560 L115 555 Q118 490 120 440 Q122 400 118 370 L125 368 Q128 410 132 450 Q134 490 132 555 L138 550 Q140 485 140 430 L147 430 Q148 490 146 555 Z'/><path d='M280 640 Q285 540 290 480 Q292 430 288 400 L295 398 Q298 445 302 485 Q306 535 308 600 L315 595 Q318 520 320 465 Q322 420 318 395 L325 393 Q328 440 332 480 Q334 525 332 595 L338 590 Q340 515 340 460 L347 460 Q348 520 346 590 Z'/><path d='M560 660 Q565 560 570 500 Q572 450 568 420 L575 418 Q578 465 582 505 Q586 555 588 620 L595 615 Q598 540 600 485 Q602 440 598 415 L605 413 Q608 460 612 500 Q614 545 612 615 L618 610 Q620 535 620 480 L627 480 Q628 540 626 610 Z'/><path d='M800 620 Q805 520 810 460 Q812 410 808 380 L815 378 Q818 425 822 465 Q826 515 828 580 L835 575 Q838 500 840 445 Q842 400 838 375 L845 373 Q848 420 852 460 Q854 505 852 575 L858 570 Q860 495 860 440 L867 440 Q868 500 866 570 Z'/><path d='M1020 650 Q1025 550 1030 490 Q1032 440 1028 410 L1035 408 Q1038 455 1042 495 Q1046 545 1048 610 L1055 605 Q1058 530 1060 475 Q1062 430 1058 405 L1065 403 Q1068 450 1072 490 Q1074 535 1072 605 L1078 600 Q1080 525 1080 470 L1087 470 Q1088 530 1086 600 Z'/><ellipse cx='200' cy='720' rx='180' ry='60'/><ellipse cx='650' cy='730' rx='220' ry='70'/><ellipse cx='1050' cy='720' rx='180' ry='60'/></g></svg>");
+  background-size: cover;
+  background-position: center bottom;
+  filter: blur(2px);
+}
+
+/* ─────────────────────────────────────────────
+   NAVIGATION – frosted glass
+   ───────────────────────────────────────────── */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.4s var(--ease);
+}
+
+.nav.scrolled {
+  padding: 0.7rem 2rem;
+  background: rgba(0, 0, 0, 0.65);
+  border-bottom: 1px solid rgba(190, 54, 57, 0.3);
+}
+
+.nav-logo {
+  display: inline-flex;
+  transform: rotate(-6deg);
+  transition: transform 0.5s var(--ease);
+  cursor: pointer;
+}
+.nav-logo:hover { transform: rotate(4deg) scale(1.08); }
+
+.nav-logo svg { height: 32px; width: auto; }
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  position: relative;
+  padding: 0.5rem 0;
+  transition: color 0.3s var(--ease);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--red);
+  transition: width 0.4s var(--ease);
+}
+
+.nav-links a:hover { color: var(--red); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  padding: 0.7rem 1.4rem !important;
+  background: var(--red);
+  color: var(--white) !important;
+  border: 1px solid var(--red);
+  transition: all 0.3s var(--ease) !important;
+}
+.nav-cta::after { display: none; }
+.nav-cta:hover {
+  background: transparent;
+  color: var(--red) !important;
+  box-shadow: 0 0 30px var(--red-glow);
+}
+
+/* Mobile menu */
+.nav-burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+}
+.nav-burger span {
+  width: 26px;
+  height: 2px;
+  background: var(--white);
+  transition: all 0.3s;
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-burger { display: flex; }
+  .nav-links.open {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(20px);
+    padding: 2rem;
+    gap: 1.2rem;
+    border-top: 1px solid var(--red);
+  }
+}
+
+/* ─────────────────────────────────────────────
+   HERO
+   ───────────────────────────────────────────── */
+.hero {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  padding: 8rem 2rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.hero-top .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  margin-right: 8px;
+  animation: pulse 1.6s infinite;
+  vertical-align: middle;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--red-glow); }
+  50% { opacity: 0.4; box-shadow: 0 0 0 12px transparent; }
+}
+
+.hero-title {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(3.5rem, 14vw, 14rem);
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.hero-title .line {
+  display: block;
+  overflow: hidden;
+}
+.hero-title .line span {
+  display: inline-block;
+  animation: rise 1.2s var(--ease) both;
+}
+.hero-title .line:nth-child(1) span { animation-delay: 0.1s; }
+.hero-title .line:nth-child(2) span { animation-delay: 0.25s; }
+.hero-title .line:nth-child(3) span { animation-delay: 0.4s; }
+
+.hero-title .nyon {
+  color: var(--red);
+  font-style: italic;
+}
+
+@keyframes rise {
+  0% { transform: translateY(110%); }
+  100% { transform: translateY(0); }
+}
+
+.hero-bottom {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+  align-items: end;
+}
+
+@media (max-width: 900px) {
+  .hero-bottom { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+
+.hero-info h2 {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  line-height: 1;
+}
+
+.hero-info p {
+  font-size: 1rem;
+  color: var(--muted);
+  max-width: 500px;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--red);
+  color: var(--white);
+  text-decoration: none;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 1.3rem 2.2rem;
+  border: 2px solid var(--red);
+  position: relative;
+  overflow: hidden;
+  transition: color 0.4s var(--ease);
+  cursor: pointer;
+}
+
+.hero-cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--white);
+  transition: left 0.5s var(--ease);
+  z-index: 0;
+}
+
+.hero-cta > * { position: relative; z-index: 1; }
+
+.hero-cta:hover { color: var(--red); }
+.hero-cta:hover::before { left: 0; }
+
+.hero-cta svg {
+  transition: transform 0.4s var(--ease);
+}
+.hero-cta:hover svg { transform: translateX(6px); }
+
+/* ─────────────────────────────────────────────
+   COUNTDOWN
+   ───────────────────────────────────────────── */
+.countdown {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  justify-content: flex-end;
+}
+
+@media (max-width: 900px) {
+  .countdown { justify-content: flex-start; }
+}
+
+.countdown-box {
+  min-width: 90px;
+  padding: 1.2rem 0.5rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  text-align: center;
+  transition: all 0.3s var(--ease);
+}
+
+.countdown-box:hover {
+  border-color: var(--red);
+  background: rgba(190, 54, 57, 0.1);
+  transform: translateY(-4px);
+}
+
+.countdown-num {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+  color: var(--white);
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+  display: block;
+}
+
+/* Marquee ticker */
+.ticker {
+  position: relative;
+  z-index: 2;
+  background: var(--red);
+  padding: 1rem 0;
+  overflow: hidden;
+  border-top: 2px solid var(--black);
+  border-bottom: 2px solid var(--black);
+}
+
+.ticker-track {
+  display: inline-flex;
+  gap: 3rem;
+  white-space: nowrap;
+  animation: marquee 30s linear infinite;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ticker-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.ticker-track em {
+  color: var(--black);
+  font-style: normal;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ─────────────────────────────────────────────
+   SECTION HEADINGS
+   ───────────────────────────────────────────── */
+.section {
+  position: relative;
+  z-index: 2;
+  padding: 6rem 2rem;
+}
+
+.section-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.section-eyebrow::before {
+  content: '';
+  width: 50px;
+  height: 1px;
+  background: var(--red);
+}
+
+.section-title {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  margin-bottom: 3rem;
+  letter-spacing: -0.02em;
+}
+
+.section-title em {
+  color: var(--red);
+  font-style: italic;
+}
+
+/* ─────────────────────────────────────────────
+   LINEUP
+   ───────────────────────────────────────────── */
+.lineup-days {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+@media (max-width: 900px) {
+  .lineup-days { grid-template-columns: 1fr; }
+}
+
+.day-tabs {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+@media (max-width: 900px) {
+  .day-tabs { flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
+}
+
+.day-tab {
+  padding: 1.8rem 1.5rem;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.4s var(--ease);
+  position: relative;
+  background: transparent;
+  color: var(--white);
+  text-align: left;
+  font-family: 'Archivo', sans-serif;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-left: none;
+  border-top: none;
+  border-right: none;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .day-tab { min-width: 180px; border-bottom: none; border-right: 1px solid rgba(255, 255, 255, 0.08); }
+}
+
+.day-tab::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--red);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.4s var(--ease);
+}
+
+.day-tab.active::before, .day-tab:hover::before { transform: scaleY(1); transform-origin: top; }
+
+.day-tab:hover { background: rgba(255, 255, 255, 0.03); padding-left: 2rem; }
+.day-tab.active { background: rgba(190, 54, 57, 0.08); padding-left: 2rem; }
+
+.day-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.day-name {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+}
+
+.day-arrow {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--red);
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s var(--ease);
+}
+.day-tab.active .day-arrow, .day-tab:hover .day-arrow { opacity: 1; transform: translateX(0); }
+
+.day-content-wrapper {
+  position: relative;
+  min-height: 500px;
+}
+
+.day-content {
+  position: absolute;
+  inset: 0;
+  padding: 2.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: all 0.5s var(--ease);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.day-content.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.act {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  padding: 0.6rem 0;
+  color: var(--white);
+  position: relative;
+  transition: all 0.4s var(--ease);
+  cursor: default;
+  display: inline-block;
+  border-bottom: 1px solid transparent;
+  letter-spacing: -0.01em;
+}
+
+.act.headliner {
+  color: var(--red);
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+}
+
+.act::before {
+  content: attr(data-num);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-right: 1.2rem;
+  letter-spacing: 0.1em;
+  vertical-align: middle;
+  opacity: 0.6;
+  transition: all 0.4s var(--ease);
+}
+
+.act:hover {
+  padding-left: 1.5rem;
+  letter-spacing: 0.02em;
+}
+.act:hover::before { opacity: 1; color: var(--red); }
+
+.act.headliner::after {
+  content: '★ HEADLINER';
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  background: var(--red);
+  color: var(--white);
+  padding: 0.3rem 0.7rem;
+  margin-left: 1rem;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* ─────────────────────────────────────────────
+   TICKETS — Kassenbon/Receipt Key Visual
+   ───────────────────────────────────────────── */
+.tickets-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .tickets-wrap { grid-template-columns: 1fr; }
+}
+
+.tickets-info p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--muted);
+  margin-bottom: 2rem;
+  max-width: 500px;
+}
+
+.ticket-types {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.ticket-type {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4rem 1.6rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: all 0.4s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+
+.ticket-type::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, rgba(190, 54, 57, 0.15), transparent);
+  transition: width 0.5s var(--ease);
+}
+
+.ticket-type:hover {
+  border-color: var(--red);
+  transform: translateX(6px);
+}
+.ticket-type:hover::before { width: 100%; }
+
+.ticket-type-info h4 {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+  position: relative;
+}
+
+.ticket-type-info span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.ticket-type-price {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 1.6rem;
+  color: var(--red);
+  position: relative;
+}
+
+/* Receipt Component */
+.receipt-outer {
+  position: relative;
+  perspective: 1000px;
+}
+
+.receipt {
+  background: var(--paper);
+  color: #222;
+  padding: 2.2rem 2rem 1.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  position: relative;
+  transform: rotate(3deg);
+  box-shadow:
+    0 30px 60px -20px var(--paper-shadow),
+    0 20px 40px -30px rgba(0, 0, 0, 0.8);
+  transition: transform 0.6s var(--ease);
+  max-width: 420px;
+  margin-left: auto;
+}
+
+.receipt::before, .receipt::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background: radial-gradient(circle at 8px 0, transparent 8px, var(--paper) 9px);
+  background-size: 16px 16px;
+  background-position: 0 -8px;
+}
+
+.receipt::before { top: -8px; }
+.receipt::after {
+  bottom: -8px;
+  background: radial-gradient(circle at 8px 16px, transparent 8px, var(--paper) 9px);
+  background-position: 0 8px;
+}
+
+.receipt:hover { transform: rotate(-1deg) scale(1.03); }
+
+.receipt-head {
+  text-align: center;
+  border-bottom: 2px dashed #222;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.receipt-head h3 {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+
+.receipt-head p {
+  font-size: 0.7rem;
+  color: #555;
+  letter-spacing: 0.05em;
+}
+
+.receipt-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px dashed #444;
+}
+
+.receipt-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.3rem 0;
+  border-bottom: 1px dotted rgba(0, 0, 0, 0.2);
+  font-size: 0.85rem;
+  transition: all 0.3s var(--ease);
+}
+
+.receipt-line:hover { background: var(--highlight); padding-left: 0.3rem; }
+.receipt-line.highlighted { background: var(--highlight); }
+
+.receipt-line .act-name { font-weight: 700; }
+.receipt-line .act-price { font-weight: 500; }
+
+.receipt-total {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.8rem 0 0.4rem;
+  margin-top: 0.5rem;
+  border-top: 2px dashed #222;
+  font-family: 'Archivo Black', sans-serif;
+  text-transform: uppercase;
+  font-size: 1rem;
+}
+
+.receipt-foot {
+  text-align: center;
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px dashed #666;
+  font-size: 0.7rem;
+  color: #555;
+  letter-spacing: 0.08em;
+}
+
+.receipt-foot .qr {
+  margin: 0.5rem auto 0.8rem;
+  width: 50px;
+  height: 50px;
+  background: repeating-conic-gradient(#000 0 25%, transparent 0 50%) 0 / 8px 8px;
+  border: 2px solid #000;
+}
+
+/* ─────────────────────────────────────────────
+   FOOTER
+   ───────────────────────────────────────────── */
+.footer {
+  position: relative;
+  z-index: 2;
+  background: var(--black);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 5rem 2rem 2rem;
+}
+
+.footer-huge {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(4rem, 18vw, 20rem);
+  line-height: 0.85;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  margin-bottom: 3rem;
+  text-align: center;
+  background: linear-gradient(180deg, var(--white) 0%, rgba(190, 54, 57, 0.8) 80%, transparent 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  padding: 3rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+.footer-col h5 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.footer-col p, .footer-col a {
+  color: var(--muted);
+  text-decoration: none;
+  line-height: 1.8;
+  font-size: 0.95rem;
+  transition: color 0.3s;
+}
+
+.footer-col a:hover { color: var(--red); }
+
+.socials {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.social-link {
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  transition: all 0.4s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+
+.social-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  transform: translateY(100%);
+  transition: transform 0.4s var(--ease);
+}
+
+.social-link:hover::before { transform: translateY(0); }
+.social-link:hover { border-color: var(--red); transform: translateY(-3px); }
+
+.social-link svg {
+  position: relative;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+}
+
+.footer-bottom {
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 600px) {
+  .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+}
+
+/* ─────────────────────────────────────────────
+   SCROLL INDICATOR
+   ───────────────────────────────────────────── */
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+  animation: bob 2s infinite var(--ease);
+}
+
+@keyframes bob {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 8px); }
+}
+</style>
+</head>
+<body>
+
+<!-- Backgrounds -->
+<div class="bg-crowd"></div>
+<div class="bg-hands"></div>
+<div class="bg-grain"></div>
+
+<!-- ═══════════════════════════════════════════
+     NAVIGATION
+     ═══════════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <a href="#top" class="nav-logo" aria-label="Paléo Home">
+    <!-- Paléo Logo SVG recreation -->
+    <svg viewBox="0 0 220 60" xmlns="http://www.w3.org/2000/svg">
+      <g transform="rotate(-6 110 30)">
+        <rect x="5" y="8" width="210" height="44" fill="white"/>
+        <text x="110" y="40" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="32" font-weight="900" fill="black" letter-spacing="-1">Paléo</text>
+      </g>
+    </svg>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#top">Home</a></li>
+    <li><a href="#lineup">Line-up</a></li>
+    <li><a href="#tickets">Tickets</a></li>
+    <li><a href="#tickets" class="nav-cta">Tickets kaufen</a></li>
+  </ul>
+  <div class="nav-burger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     SEITE 1 — HERO / LANDING
+     ═══════════════════════════════════════════ -->
+<header class="hero" id="top">
+  <div class="hero-top">
+    <div><span class="dot"></span>LIVE&nbsp;·&nbsp;EDITION 2026</div>
+    <div>NYON&nbsp;/&nbsp;CH&nbsp;/&nbsp;46.38° N</div>
+  </div>
+
+  <h1 class="hero-title">
+    <span class="line"><span>Paléo</span></span>
+    <span class="line"><span>Festival</span></span>
+    <span class="line"><span class="nyon">Nyon</span></span>
+  </h1>
+
+  <div class="hero-bottom">
+    <div class="hero-info">
+      <h2>22.–25. Juli 2026</h2>
+      <p>Vier Tage, vier Headliner, über 200 Acts. Das grösste Open-Air-Festival der Romandie kehrt nach Nyon zurück — mit einer Ausgabe, die alles bisherige übertreffen soll.</p>
+      <a href="#tickets" class="hero-cta">
+        <span>Tickets kaufen</span>
+        <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 7h18m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="countdown" id="countdown">
+      <div class="countdown-box"><span class="countdown-num" id="cd-days">00</span><span class="countdown-label">Tage</span></div>
+      <div class="countdown-box"><span class="countdown-num" id="cd-hours">00</span><span class="countdown-label">Std</span></div>
+      <div class="countdown-box"><span class="countdown-num" id="cd-mins">00</span><span class="countdown-label">Min</span></div>
+      <div class="countdown-box"><span class="countdown-num" id="cd-secs">00</span><span class="countdown-label">Sek</span></div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">↓ Scroll für Line-up</div>
+</header>
+
+<!-- Marquee Ticker -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>Will Smith <em>◆</em> Hamza <em>◆</em> Ninho &amp; Niska <em>◆</em> Queens of the Stone Age <em>◆</em> Sex Pistols ft. Frank Carter <em>◆</em> Julien Doré <em>◆</em> Elgrandetoto <em>◆</em></span>
+    <span>Will Smith <em>◆</em> Hamza <em>◆</em> Ninho &amp; Niska <em>◆</em> Queens of the Stone Age <em>◆</em> Sex Pistols ft. Frank Carter <em>◆</em> Julien Doré <em>◆</em> Elgrandetoto <em>◆</em></span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SEITE 2 — LINE-UP
+     ═══════════════════════════════════════════ -->
+<section class="section" id="lineup">
+  <div class="section-eyebrow">02 / Line-up</div>
+  <h2 class="section-title">Vier Tage<br>voller <em>Musik</em></h2>
+
+  <div class="lineup-days">
+    <div class="day-tabs" role="tablist">
+      <button class="day-tab active" data-day="mi">
+        <div>
+          <span class="day-date">22.07.2026</span>
+          <span class="day-name">Mittwoch</span>
+        </div>
+        <span class="day-arrow">→</span>
+      </button>
+      <button class="day-tab" data-day="do">
+        <div>
+          <span class="day-date">23.07.2026</span>
+          <span class="day-name">Donnerstag</span>
+        </div>
+        <span class="day-arrow">→</span>
+      </button>
+      <button class="day-tab" data-day="fr">
+        <div>
+          <span class="day-date">24.07.2026</span>
+          <span class="day-name">Freitag</span>
+        </div>
+        <span class="day-arrow">→</span>
+      </button>
+      <button class="day-tab" data-day="sa">
+        <div>
+          <span class="day-date">25.07.2026</span>
+          <span class="day-name">Samstag</span>
+        </div>
+        <span class="day-arrow">→</span>
+      </button>
+    </div>
+
+    <div class="day-content-wrapper">
+      <div class="day-content active" id="day-mi">
+        <div class="act headliner" data-num="01">Will Smith</div>
+        <div class="act" data-num="02">Uche Yara</div>
+        <div class="act" data-num="03">Black Sea Dahu</div>
+        <div class="act" data-num="04">Toccororo</div>
+      </div>
+      <div class="day-content" id="day-do">
+        <div class="act headliner" data-num="01">Hamza</div>
+        <div class="act" data-num="02">Julien Doré</div>
+        <div class="act" data-num="03">Chien Bleu</div>
+        <div class="act" data-num="04">Audrey Danza</div>
+      </div>
+      <div class="day-content" id="day-fr">
+        <div class="act headliner" data-num="01">Ninho &amp; Niska</div>
+        <div class="act" data-num="02">Elgrandetoto</div>
+        <div class="act" data-num="03">Danakil</div>
+        <div class="act" data-num="04">Bamby</div>
+      </div>
+      <div class="day-content" id="day-sa">
+        <div class="act headliner" data-num="01">Queens of the Stone Age</div>
+        <div class="act" data-num="02">Sex Pistols ft. Frank Carter</div>
+        <div class="act" data-num="03">Ultra Vomit</div>
+        <div class="act" data-num="04">Ascendant Vierge</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SEITE 3 — TICKETS / WARENKORB (Key Visual: Kassenbon)
+     ═══════════════════════════════════════════ -->
+<section class="section" id="tickets">
+  <div class="section-eyebrow">03 / Tickets</div>
+  <h2 class="section-title"><em>Sicher</em> dir<br>deinen Platz</h2>
+
+  <div class="tickets-wrap">
+    <div class="tickets-info">
+      <p>Vier Tage randvoll mit Musik, Kunst und Atmosphäre. Wähle zwischen Tagespass, Kombitickets und dem kompletten 4-Tages-Erlebnis. Early Birds sichern sich die besten Preise — solange Vorrat.</p>
+
+      <div class="ticket-types">
+        <div class="ticket-type">
+          <div class="ticket-type-info">
+            <h4>Tagespass</h4>
+            <span>1 Tag · freie Wahl</span>
+          </div>
+          <div class="ticket-type-price">CHF 105</div>
+        </div>
+        <div class="ticket-type">
+          <div class="ticket-type-info">
+            <h4>2-Tages-Pass</h4>
+            <span>2 aufeinanderfolgende Tage</span>
+          </div>
+          <div class="ticket-type-price">CHF 195</div>
+        </div>
+        <div class="ticket-type">
+          <div class="ticket-type-info">
+            <h4>4-Tages-Pass</h4>
+            <span>22.—25. Juli · Gesamtfestival</span>
+          </div>
+          <div class="ticket-type-price">CHF 345</div>
+        </div>
+      </div>
+
+      <a href="#" class="hero-cta">
+        <span>Jetzt buchen</span>
+        <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 7h18m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- KEY VISUAL: Der Kassenbon wie im Plakat -->
+    <div class="receipt-outer">
+      <div class="receipt">
+        <div class="receipt-head">
+          <h3>Paléo Receipt</h3>
+          <p>Festival Nyon · 2026 Edition</p>
+        </div>
+        <div class="receipt-meta">
+          <span>DATE: 22.07.2026</span>
+          <span>KASS.Nr: 07-3245</span>
+        </div>
+        <div class="receipt-line highlighted"><span class="act-name">Will Smith</span><span class="act-price">45.00</span></div>
+        <div class="receipt-line"><span class="act-name">Uche Yara</span><span class="act-price">18.00</span></div>
+        <div class="receipt-line"><span class="act-name">Black Sea Dahu</span><span class="act-price">22.50</span></div>
+        <div class="receipt-line"><span class="act-name">Toccororo</span><span class="act-price">19.00</span></div>
+        <div class="receipt-line"><span class="act-name">Julien Doré</span><span class="act-price">24.50</span></div>
+        <div class="receipt-line highlighted"><span class="act-name">Hamza</span><span class="act-price">35.00</span></div>
+        <div class="receipt-line"><span class="act-name">Elgrandetoto</span><span class="act-price">21.50</span></div>
+        <div class="receipt-line"><span class="act-name">Danakil</span><span class="act-price">23.00</span></div>
+        <div class="receipt-line highlighted"><span class="act-name">Ninho &amp; Niska</span><span class="act-price">38.00</span></div>
+        <div class="receipt-line highlighted"><span class="act-name">Queens of the Stone Age</span><span class="act-price">42.00</span></div>
+        <div class="receipt-line"><span class="act-name">Sex Pistols ft. F. Carter</span><span class="act-price">27.50</span></div>
+        <div class="receipt-line"><span class="act-name">Ultra Vomit</span><span class="act-price">20.00</span></div>
+        <div class="receipt-total"><span>TOTAL:</span><span>345.00</span></div>
+        <div class="receipt-foot">
+          <div class="qr"></div>
+          <div>See you at Paléo 26</div>
+          <div>#paleo26 · yeah.paleo.ch</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-huge">Paléo 26</div>
+
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h5>Festival</h5>
+      <p>Paléo Festival Nyon<br>Route de l'Etraz<br>1260 Nyon, Schweiz</p>
+      <p><a href="https://yeah.paleo.ch">yeah.paleo.ch</a></p>
+    </div>
+    <div class="footer-col">
+      <h5>Kontakt</h5>
+      <p><a href="mailto:info@paleo.ch">info@paleo.ch</a></p>
+      <p>Hotline: 0800 1234567</p>
+    </div>
+    <div class="footer-col">
+      <h5>Folge uns</h5>
+      <p>#paleo26</p>
+      <div class="socials">
+        <a href="https://www.instagram.com/paleofestival/" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+            <circle cx="18" cy="6" r="1" fill="currentColor"/>
+          </svg>
+        </a>
+        <a href="https://www.tiktok.com/@paleofestival" target="_blank" rel="noopener" class="social-link" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005.8 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1.84-.1z"/>
+          </svg>
+        </a>
+        <a href="https://open.spotify.com/user/paleofestival" target="_blank" rel="noopener" class="social-link" aria-label="Spotify">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.42 1.56-.299.421-1.02.599-1.56.3z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div>© 2026 Paléo Festival Nyon</div>
+    <div>#paleo26 &nbsp;/&nbsp; 22.—25.07.2026</div>
+  </div>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════
+// Navigation scroll effect
+// ═══════════════════════════════════════════
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Burger toggle
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger?.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+// ═══════════════════════════════════════════
+// Countdown — Festival startet 22. Juli 2026 um 16:00
+// ═══════════════════════════════════════════
+const target = new Date('2026-07-22T16:00:00+02:00').getTime();
+
+function updateCountdown() {
+  const now = Date.now();
+  const diff = Math.max(0, target - now);
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor(diff % 86400000 / 3600000);
+  const m = Math.floor(diff % 3600000 / 60000);
+  const s = Math.floor(diff % 60000 / 1000);
+  document.getElementById('cd-days').textContent = String(d).padStart(3, '0');
+  document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+  document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+  document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ═══════════════════════════════════════════
+// Day Tabs — Lineup
+// ═══════════════════════════════════════════
+document.querySelectorAll('.day-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const day = tab.dataset.day;
+    document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.day-content').forEach(c => c.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('day-' + day).classList.add('active');
+  });
+});
+
+// ═══════════════════════════════════════════
+// Smooth scroll for anchors
+// ═══════════════════════════════════════════
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    const href = link.getAttribute('href');
+    if (href.length > 1) {
+      e.preventDefault();
+      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
